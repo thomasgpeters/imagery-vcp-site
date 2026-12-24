@@ -1,10 +1,11 @@
 # The Imagery Visual Control Plane site
 
-One page: what VCP is, what works today, and how to get a licence. Plain files, served by GitHub Pages; nothing to build.
+Two pages: what VCP is, what works today and how to get a licence; and the guide to VCP Lite. Plain files, served by GitHub Pages; nothing to build.
 
 | | |
 |---|---|
 | `index.html` | the page |
+| `lite.html`, `images/guide/`, `downloads/` | the guide to VCP Lite and the Northwind sample. **Made** from the VCP repository, not edited here: `python3 tools/guide.py ../Visual-Control-Plane` (needs pandoc) |
 | `css/themes.css` | the colours of each theme: Base (follows the computer), Light, Dark, Colorful. The same file as on the LogicBank Studio site |
 | `css/site.css` | layout and type; uses the themes' tokens, holds no colours |
 | `vendor/bootstrap/` | Bootstrap 5.3.3 (MIT) |

@@ -77,5 +77,12 @@ details { border-bottom:1px solid var(--line); padding:.9rem 0; } summary { font
 .states { width:100%; } .states th, .states td { padding:.8rem 1rem .8rem 0; border-top:1px solid var(--line); vertical-align:top; } .states th { width:34%; } .states td:last-child { white-space:nowrap; text-align:right; padding-right:0; }
 .states .tag { margin:0; }
 @media (max-width:575.98px) { .states tr { display:block; border-top:1px solid var(--line); padding:.7rem 0; } .states th, .states td, .states td:last-child { display:block; width:auto; border:0; padding:.15rem 0; text-align:left; } }
+/* The guide (lite.html, made by tools/guide.py) */
+.guide { max-width:62rem; padding-block:clamp(2rem,5vw,3.5rem); } .guide > p, .guide > ol { max-width:72ch; }
+.guide h1 { font-size:clamp(2rem,4vw,2.9rem); margin-bottom:1.2rem; } .guide h2 { margin-top:3.5rem; } .guide h3 { margin-top:2.2rem; }
+.guide .shot { margin:1rem 0 2rem; } .guide hr { border-color:var(--line); opacity:1; margin:2.5rem 0 0; }
+.guide blockquote { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:1rem 1.2rem; margin:1.5rem 0; } .guide blockquote p { margin:0; }
+.guide pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1.1rem; overflow-x:auto; } .guide code { color:inherit; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.88em; overflow-wrap:anywhere; }
+.guide .table-wrap { overflow-x:auto; margin:1.2rem 0 1.8rem; } .guide table { width:100%; } .guide th, .guide td { padding:.65rem 1rem .65rem 0; border-top:1px solid var(--line); vertical-align:top; } .guide thead th { border-top:0; color:var(--soft); font-weight:600; }
 footer { border-top:1px solid var(--line); padding:2rem 0 3rem; color:var(--soft); font-size:.92rem; } footer p { max-width:85ch; }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
