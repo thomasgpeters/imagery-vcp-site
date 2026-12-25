@@ -21,9 +21,10 @@
 <a class="skip" href="#main">Skip to the content</a>
 <div class="band top">
   <header class="container masthead">
+    <a class="home" href="https://thomasgpeters.github.io/imagery-business-systems-site/" aria-label="Imagery Business Systems home page"><span aria-hidden="true">&larr;</span> <span class="wide">Imagery </span>Home</a>
     <a class="brand" href="#main"><img src="images/imagery_mark_white.png" alt="">Imagery Visual Control Plane</a>
     <nav aria-label="Main">
-      <a href="#how">How it works</a><a href="#today">What works today</a><a href="#family">Our tools</a><a href="#licence">Licence</a>
+      <a href="#how">How it works</a><a href="#today">What works today</a><a href="#sample">Try it</a><a href="#family">Our tools</a><a href="#licence">Licence</a>
       <label hidden>Theme <select id="theme"><option value="base">Base</option><option value="light">Light</option><option value="dark">Dark</option><option value="colorful">Colorful</option></select></label>
     </nav>
   </header>
@@ -75,6 +76,21 @@
   </div>
 </div></section>
 
+<section id="deploy" class="pt-0"><div class="container"><div id="deploy-demo" class="get" hidden>
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-6"><h2>Press Deploy</h2>
+      <p>One button, and the parts come up in the order they need each other. If the database isn't ready, the API waits for it.</p>
+      <div class="parts">
+        <div class="part" data-part="web"><b>Web frontend</b><small>waiting</small></div><div class="part" data-part="web"><b>Second frontend</b><small>waiting</small></div>
+        <div class="part" data-part="api"><b>API</b><small>waiting</small></div>
+        <div class="part" data-part="db"><b>PostgreSQL</b><small>waiting</small></div>
+      </div>
+      <button type="button" class="btn-main">Deploy</button></div>
+    <div class="col-lg-6"><ol class="log" aria-live="polite" aria-label="What is happening"></ol></div>
+  </div>
+  <p class="soft mb-0 mt-3">A picture of the steps, in seconds. The real thing takes a few minutes the first time, because it builds the images.</p>
+</div></div><script src="js/deploy-demo.js" defer></script></section>
+
 <section id="today" class="boundary"><div class="container">
   <h2>What works today</h2>
   <p class="soft mb-4">We list a feature as available once we have run it, not when it is planned.</p>
@@ -87,7 +103,17 @@
   </tbody></table>
 </div></section>
 
-<section id="family"><div class="container">
+<section id="sample"><div class="container">
+  <div class="row g-4 g-lg-5 align-items-center">
+    <div class="col-lg-5"><h2>Try it with a real application</h2>
+      <p>Northwind is a small order desk with 91 customers, 77 products and 830 orders. Open its file in VCP Lite, the free edition, and it runs on your computer a few minutes later. Take an order and watch the stock go down.</p>
+      <p class="mt-4 d-flex flex-wrap align-items-center gap-3"><a class="btn-main" href="downloads/northwind.vcpapp" download>Download Northwind</a><a href="lite.html">Guide with pictures</a></p>
+      <p class="soft mt-3">You need VCP Lite and Docker Desktop. Don't have VCP Lite yet? <a href="https://imagery-business-systems.com">Ask Imagery for it</a>.</p></div>
+    <div class="col-lg-7"><img class="shot" loading="lazy" src="images/guide/northwind.webp" width="1600" height="800" alt="The dashboard of Northwind: sales of the last 30 days, orders to ship, and charts of the sales by month and the best products"></div>
+  </div>
+</div></section>
+
+<section id="family" class="boundary"><div class="container">
   <h2>Three tools from Imagery</h2>
   <p class="soft mb-4">Build an application, agree on its rules, put it into service. Each tool works on its own; start with the one you need.</p>
   <ul class="family">
@@ -99,7 +125,7 @@
 
 <section id="licence" class="ask"><div class="container"><div class="row gx-4 gx-lg-5 gy-5">
   <div class="col-lg-6"><h2>Get a licence</h2>
-    <p>VCP is a paid product, licensed with a key for your organization. Tell us what you want to deploy and where, and we will send you a price.</p>
+    <p>VCP Professional is a paid product, licensed with a key for your organization. If you use VCP Lite, you enter the key there: <a href="lite.html#10-upgrade-to-the-professional-edition">nothing to install again</a>. Tell us what you want to deploy and where, and we will send you a price.</p>
     <p class="mt-4"><a class="btn-main" href="https://imagery-business-systems.com">Contact Imagery</a></p>
     <table class="states mt-4"><tbody>
       <tr><th scope="row">Runs on</th><td>Linux or macOS, used from any browser</td></tr>
