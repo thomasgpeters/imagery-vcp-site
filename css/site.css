@@ -68,6 +68,12 @@ section { padding:clamp(3rem,7vw,5.5rem) 0; }
 
 /* What it does */
 .feature + .feature { margin-top:clamp(3rem,7vw,5.5rem); }
+/* Press Deploy (js/deploy-demo.js) */
+.parts { display:grid; grid-template-columns:1fr 1fr; gap:2rem .8rem; margin:1.4rem 0 1.6rem; } .parts .part:nth-child(n+3) { grid-column:1/-1; justify-self:center; width:min(100%,17rem); }
+.part { position:relative; border:2px dashed var(--line); border-radius:12px; padding:.7rem 1rem; text-align:center; background:var(--page); transition:border-color .3s; } .part small { display:block; color:var(--soft); }
+.part:nth-child(n+3)::before { content:""; position:absolute; left:50%; top:-2rem; height:calc(2rem - 2px); border-left:2px solid var(--line); }
+.part.work { border-color:var(--accent); } .part.ok { border:2px solid var(--mark); } .part.ok small { color:var(--mark); font-weight:600; }
+.log { list-style:none; margin:0; padding:1.1rem 1.2rem; min-height:23rem; height:100%; border-radius:12px; background:var(--band); color:var(--band-text); font:500 .87rem/1.5 "JetBrains Mono",ui-monospace,monospace; } .log:empty::before { content:"Ready when you are."; color:var(--band-soft); } @media (max-width:991.98px) { .log { min-height:0; } } .log li { padding:.28rem 0 .28rem 1.7rem; position:relative; } .log li::before { content:"\203A"; position:absolute; left:.2rem; color:var(--band-soft); } .log .ok { color:var(--band-accent); } .log .ok::before { content:"\2713"; color:inherit; }
 .boundary { background:var(--panel); border-block:1px solid var(--line); }
 .boundary dt { font-family:"Space Grotesk",sans-serif; font-size:1.15rem; margin-bottom:.3rem; } .boundary dd { color:var(--soft); margin:0; }
 

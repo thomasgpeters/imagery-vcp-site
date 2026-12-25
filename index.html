@@ -76,6 +76,21 @@
   </div>
 </div></section>
 
+<section id="deploy" class="pt-0"><div class="container"><div id="deploy-demo" class="get" hidden>
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-6"><h2>Press Deploy</h2>
+      <p>One button, and the parts come up in the order they need each other. If the database isn't ready, the API waits for it.</p>
+      <div class="parts">
+        <div class="part" data-part="web"><b>Web frontend</b><small>waiting</small></div><div class="part" data-part="web"><b>Second frontend</b><small>waiting</small></div>
+        <div class="part" data-part="api"><b>API</b><small>waiting</small></div>
+        <div class="part" data-part="db"><b>PostgreSQL</b><small>waiting</small></div>
+      </div>
+      <button type="button" class="btn-main">Deploy</button></div>
+    <div class="col-lg-6"><ol class="log" aria-live="polite" aria-label="What is happening"></ol></div>
+  </div>
+  <p class="soft mb-0 mt-3">A picture of the steps, in seconds. The real thing takes a few minutes the first time, because it builds the images.</p>
+</div></div><script src="js/deploy-demo.js" defer></script></section>
+
 <section id="today" class="boundary"><div class="container">
   <h2>What works today</h2>
   <p class="soft mb-4">We list a feature as available once we have run it, not when it is planned.</p>
