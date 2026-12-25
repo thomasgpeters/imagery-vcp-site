@@ -99,6 +99,7 @@ details { border-bottom:1px solid var(--line); padding:.9rem 0; } summary { font
 /* The guide (lite.html, made by tools/guide.py) */
 .guide { max-width:62rem; padding-block:clamp(2rem,5vw,3.5rem); } .guide > p, .guide > ol { max-width:72ch; }
 .guide h1 { font-size:clamp(2rem,4vw,2.9rem); margin-bottom:1.2rem; } .guide h2 { margin-top:3.5rem; } .guide h3 { margin-top:2.2rem; }
+.guide a { overflow-wrap:anywhere; }
 .guide .shot { margin:1rem 0 2rem; } .guide hr { border-color:var(--line); opacity:1; margin:2.5rem 0 0; }
 .guide blockquote { background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:1rem 1.2rem; margin:1.5rem 0; } .guide blockquote p { margin:0; }
 .guide pre { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:.9rem 1.1rem; overflow-x:auto; } .guide code { color:inherit; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.88em; overflow-wrap:anywhere; }
