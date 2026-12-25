@@ -4,7 +4,7 @@
 @font-face { font-family:"Inter"; src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight:100 900; font-display:swap; }
 @font-face { font-family:"JetBrains Mono"; src:url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight:100 800; font-display:swap; }
 
-html { scroll-padding-top:1rem; }
+html { scroll-padding-top:calc(var(--head) + 1rem); }
 body { background:var(--page); color:var(--text); font-family:"Inter",system-ui,sans-serif; font-size:1.0625rem; line-height:1.6; }
 h1, h2, h3, .brand { font-family:"Space Grotesk","Inter",sans-serif; font-weight:700; letter-spacing:-.015em; text-wrap:balance; }
 h1 { font-size:clamp(2.3rem,5.2vw,3.9rem); line-height:1.06; }
@@ -13,20 +13,33 @@ h3 { font-size:1.35rem; margin-bottom:.9rem; }
 p { max-width:62ch; }
 a { color:var(--accent); text-underline-offset:.18em; }
 :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
-.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:5; background:var(--panel); padding:.5rem 1rem; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:1rem; z-index:30; background:var(--panel); padding:.5rem 1rem; }
 .soft { color:var(--soft); }
 section { padding:clamp(3rem,7vw,5.5rem) 0; }
 
 /* The dark band: masthead, opening and the stack's journey */
 .band { background:radial-gradient(60rem 34rem at 0% 45%,var(--band-2),transparent 70%),radial-gradient(60rem 34rem at 100% 10%,var(--band-3),transparent 70%),var(--band); color:var(--band-text); }
 .band a { color:var(--band-text); } .band .soft { color:var(--band-soft); } .band :focus-visible { outline-color:var(--band-accent); }
-/* Masthead and opening are two bands that read as one */
-.band.top { background:var(--band); }
+/* The heading stays at the top of the window while the page scrolls under it. --head: its height */
+:root { --head:4.6rem; }
+.band.top { background:var(--band); position:sticky; top:0; z-index:20; border-bottom:1px solid var(--band-line); }
+.home { flex:none; border:1px solid var(--band-soft); border-radius:999px; padding:.3rem .95rem; font-size:.95rem; font-weight:600; text-decoration:none; white-space:nowrap; }
+.home:hover { background:var(--band-panel); border-color:var(--band-accent); }
+/* The blue fills the window when the page opens */
+.band.lower { min-height:min(calc(100svh - var(--head)),70rem); display:flex; flex-direction:column; justify-content:center; } .band.lower > .container { flex:none; }
 .masthead { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.5rem; padding-block:1.1rem; }
 .brand { display:flex; align-items:center; gap:.7rem; text-decoration:none; font-size:1.1rem; } .brand img { height:34px; width:auto; }
 .masthead nav { margin-left:auto; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.4rem; font-size:.95rem; } .masthead nav a { text-decoration:none; padding:.3rem 0; } .masthead nav a:hover { text-decoration:underline; }
 .masthead label { display:flex; align-items:center; gap:.45rem; color:var(--band-soft); }
 .masthead select { background:var(--band-panel); color:var(--band-text); border:1px solid var(--band-line); border-radius:8px; padding:.3rem .5rem; }
+/* A phone or a narrow window: one line for the name, one that slides sideways for the links */
+@media (max-width:1199.98px) {
+  :root { --head:6.6rem; }
+  .masthead { padding-block:.6rem; gap:.35rem .8rem; } .brand { min-width:0; } .band.top .wide { display:none; }
+  .masthead nav { margin-left:0; width:100%; flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; scrollbar-width:none; } .masthead nav::-webkit-scrollbar { display:none; }
+}
+@media (min-width:1200px) and (max-width:1399.98px) { .band.top .wide { display:none; } .masthead { gap:.75rem 1rem; } .masthead nav { column-gap:1.05rem; } }
+@media (max-width:399.98px) { .masthead { column-gap:.5rem; } .brand { font-size:.9rem; gap:.4rem; } .brand img { height:26px; } .home { padding:.25rem .6rem; font-size:.88rem; } }
 .opening { padding-block:clamp(2.2rem,5vw,4.2rem) clamp(2.5rem,5vw,4rem); }
 .opening em, .turn { font-style:normal; color:var(--band-accent); }
 .lead { font-size:1.2rem; font-weight:400; line-height:1.55; }
@@ -76,7 +89,7 @@ details { border-bottom:1px solid var(--line); padding:.9rem 0; } summary { font
 @media (min-width:992px) { .family { grid-template-columns:repeat(3,1fr); } }
 .states { width:100%; } .states th, .states td { padding:.8rem 1rem .8rem 0; border-top:1px solid var(--line); vertical-align:top; } .states th { width:34%; } .states td:last-child { white-space:nowrap; text-align:right; padding-right:0; }
 .states .tag { margin:0; }
-@media (max-width:575.98px) { .states tr { display:block; border-top:1px solid var(--line); padding:.7rem 0; } .states th, .states td, .states td:last-child { display:block; width:auto; border:0; padding:.15rem 0; text-align:left; } }
+@media (max-width:575.98px) { .states tr { display:block; border-top:1px solid var(--line); padding:.7rem 0; } .states th, .states td, .states td:last-child { display:block; width:auto; white-space:normal; border:0; padding:.15rem 0; text-align:left; } }
 /* The guide (lite.html, made by tools/guide.py) */
 .guide { max-width:62rem; padding-block:clamp(2rem,5vw,3.5rem); } .guide > p, .guide > ol { max-width:72ch; }
 .guide h1 { font-size:clamp(2rem,4vw,2.9rem); margin-bottom:1.2rem; } .guide h2 { margin-top:3.5rem; } .guide h3 { margin-top:2.2rem; }
