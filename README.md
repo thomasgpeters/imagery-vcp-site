@@ -7,6 +7,7 @@ Two pages: what VCP is, what works today and how to get a licence; and the guide
 | `index.html` | the page |
 | `lite.html`, `images/guide/`, `downloads/` | the guide to VCP Lite and the Northwind sample. **Made** from the VCP repository, not edited here: `python3 tools/guide.py ../Visual-Control-Plane` (needs pandoc) |
 | `js/deploy-demo.js` | "Press Deploy": the steps of a deployment, slowed down |
+| `js/contact.js`, `css/contact.css` | "Get in touch": any link or button with `data-contact`. A copy: change it in `imagery-business-systems-site` and run `tools/copy_contact_form.py` there |
 | `css/themes.css` | the colours of each theme: Base (follows the computer), Light, Dark, Colorful. The same file as on the LogicBank Studio site |
 | `css/site.css` | layout and type; uses the themes' tokens, holds no colours |
 | `vendor/bootstrap/` | Bootstrap 5.3.3 (MIT) |
